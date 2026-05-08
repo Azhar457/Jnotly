@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JNOTLY - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#b6ccff",
+                    "tertiary-container": "#b75b00",
+                    "background": "#f8f9ff",
+                    "surface-tint": "#005ac2",
+                    "outline-variant": "#c2c6d6",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-container": "#405682",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "tertiary": "#924700",
+                    "on-background": "#0b1c30",
+                    "secondary": "#495e8a",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-surface-variant": "#424754",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#213145",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#001a42",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "on-error": "#ffffff",
+                    "primary": "#0058be",
+                    "inverse-primary": "#adc6ff",
+                    "surface": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-fixed": "#001a42",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2170e4",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcc6",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary-fixed": "#311400",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#727785",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "surface-container": "#e5eeff",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fefcff",
+                    "on-secondary-fixed-variant": "#304671",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#004395",
+                    "secondary-fixed-dim": "#b1c6f9",
+                    "surface-dim": "#cbdbf5",
+                    "surface-bright": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface flex items-center justify-center min-h-screen p-0 m-0 overflow-hidden">
+<!-- Onboarding Canvas (Mobile-first focused container) -->
+<main class="w-full max-w-md h-screen md:h-[844px] md:rounded-[3rem] bg-background flex flex-col relative overflow-hidden md:shadow-2xl md:border-8 md:border-on-surface">
+<!-- Hero Section: Illustration & Depth -->
+<section class="flex-grow flex flex-col items-center justify-center px-8 pt-12 relative">
+<!-- Background Decorative Blobs -->
+<div class="absolute top-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-20 right-10 w-48 h-48 bg-secondary/5 rounded-full blur-3xl"></div>
+<!-- Illustration Container (Asymmetric Sophistication) -->
+<div class="relative w-full aspect-square max-w-[320px] flex items-center justify-center">
+<!-- Phone Mockup Frame (Abstracted) -->
+<div class="absolute w-[200px] h-[400px] bg-surface-container-lowest rounded-[2.5rem] shadow-xl transform -rotate-6 flex flex-col p-4 border border-outline-variant/10">
+<div class="w-8 h-1 bg-outline-variant/20 rounded-full mx-auto mb-4"></div>
+<div class="space-y-3">
+<div class="h-12 w-full bg-surface-container-low rounded-xl"></div>
+<div class="h-12 w-full bg-primary/10 rounded-xl border border-primary/20"></div>
+<div class="h-12 w-full bg-surface-container-low rounded-xl"></div>
+</div>
+</div>
+<!-- Floating Elements (Notification & Alarm) -->
+<div class="absolute top-1/4 -right-4 w-24 h-24 bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-lg flex items-center justify-center transform rotate-12">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</div>
+<div class="absolute bottom-1/4 -left-4 w-20 h-20 bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-lg flex items-center justify-center transform -rotate-12">
+<span class="material-symbols-outlined text-tertiary text-4xl">alarm</span>
+</div>
+<!-- Visual Pulse Core -->
+<div class="relative z-10 w-48 h-48 bg-gradient-to-br from-primary to-primary-container rounded-full flex items-center justify-center shadow-2xl overflow-hidden">
+<img class="w-full h-full object-cover opacity-20 mix-blend-overlay" data-alt="abstract close up of a minimalist luxury clock face with metallic blue hands and a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK6nlplv9foIyeXe2oqG8zvVX5Dq_2RQPmY3DAgzbiEjeSi2DzxerQcLRVbTqWMrx-2L565M2ARixochbtPL5Lllgjh5XHwuuGfvAI5sj9upbLHDJbNCLF2zgWGu00MldRYAvvj5V5iM5p_zMuQcPz5TeLod7jiRnjaDcXNWGuRyNutyaZAxoCzCkv4_ro86LD7SO4T5ctNXUD7vOMTbpo1FGaGAv6xVQB63khpoFhqp-zvRc5JVn5vAhfeKu8jkr8f7rcrGbRe_OS"/>
+<span class="material-symbols-outlined text-white text-6xl absolute" style="font-variation-settings: 'wght' 200;">schedule</span>
+</div>
+</div>
+</section>
+<!-- Content Section: Editorial Typography -->
+<section class="px-8 pb-12 pt-6 flex flex-col items-center text-center">
+<!-- Headline -->
+<h1 class="text-3xl font-extrabold text-on-surface tracking-tighter mb-4 leading-tight">
+                Jangan Pernah Terlewatkan
+            </h1>
+<!-- Description -->
+<p class="text-on-surface-variant leading-relaxed text-base max-w-[280px]">
+                Dapatkan notifikasi perubahan status otomatis dan alarm harian untuk ringkasan tugas Anda.
+            </p>
+</section>
+<!-- Navigation & CTA Shell -->
+<section class="px-8 pb-12 space-y-8">
+<!-- Page Indicators -->
+<div class="flex justify-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline-variant/30"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant/30"></div>
+<div class="w-6 h-2 rounded-full bg-primary shadow-sm shadow-primary/20"></div>
+</div>
+<!-- Main CTA Button -->
+<div class="w-full">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white font-semibold text-lg py-4 px-8 rounded-2xl shadow-xl shadow-primary/20 active:scale-95 transition-transform duration-200">
+                    Mulai Sekarang
+                </button>
+</div>
+</section>
+<!-- Subtle Top Bar Detail (Status Bar Mock) -->
+<div class="absolute top-0 w-full flex justify-between px-10 py-4 opacity-50">
+<span class="text-xs font-bold">9:41</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-xs">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-xs">wifi</span>
+<span class="material-symbols-outlined text-xs">battery_full</span>
+</div>
+</div>
+</main>
+<!-- Background for Web View -->
+<div class="hidden md:block fixed inset-0 -z-10 bg-surface-container-low overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary/5 rounded-full blur-[120px]"></div>
+</div>
+</body></html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aturan Status - JNOTLY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#b6ccff",
+                    "tertiary-container": "#b75b00",
+                    "background": "#f8f9ff",
+                    "surface-tint": "#005ac2",
+                    "outline-variant": "#c2c6d6",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-container": "#405682",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "tertiary": "#924700",
+                    "on-background": "#0b1c30",
+                    "secondary": "#495e8a",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-surface-variant": "#424754",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#213145",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#001a42",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "on-error": "#ffffff",
+                    "primary": "#0058be",
+                    "inverse-primary": "#adc6ff",
+                    "surface": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-fixed": "#001a42",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2170e4",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcc6",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary-fixed": "#311400",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#727785",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "surface-container": "#e5eeff",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fefcff",
+                    "on-secondary-fixed-variant": "#304671",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#004395",
+                    "secondary-fixed-dim": "#b1c6f9",
+                    "surface-dim": "#cbdbf5",
+                    "surface-bright": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .drag-handle-active:active {
+            cursor: grabbing;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-blue-50/50 transition-colors active:scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined text-blue-700" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Inter'] font-semibold text-lg tracking-tight text-on-surface">Aturan Status</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-blue-50/50 transition-colors active:scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined text-blue-700" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto">
+<!-- Banner Section -->
+<section class="mb-10">
+<div class="bg-surface-container-low rounded-2xl p-6 flex items-start gap-4 shadow-sm">
+<div class="p-2 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        Aturan default dapat diubah sesuai kebutuhan Anda. Sistem akan mengkategorikan event secara otomatis berdasarkan sisa waktu.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Status Rules List -->
+<section class="space-y-6">
+<h2 class="text-sm font-semibold uppercase tracking-widest text-on-surface-variant/60 ml-1">Urutan Prioritas</h2>
+<div class="space-y-4">
+<!-- Planned Rule Card -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 group transition-all duration-200">
+<div class="cursor-grab active:cursor-grabbing text-outline-variant group-hover:text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<div class="w-3 h-3 rounded-full bg-[#94A3B8] shadow-[0_0_8px_rgba(148,163,184,0.4)]"></div>
+<div class="flex-1">
+<h3 class="font-medium text-on-surface">Planned</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">60+ hari sebelum</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- On Track Rule Card -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 group transition-all duration-200">
+<div class="cursor-grab active:cursor-grabbing text-outline-variant group-hover:text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<div class="w-3 h-3 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.4)]"></div>
+<div class="flex-1">
+<h3 class="font-medium text-on-surface">On Track</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">30-4 hari sebelum</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Urgent Rule Card -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 group transition-all duration-200">
+<div class="cursor-grab active:cursor-grabbing text-outline-variant group-hover:text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<div class="w-3 h-3 rounded-full bg-[#F59E0B] shadow-[0_0_8px_rgba(245,158,11,0.4)]"></div>
+<div class="flex-1">
+<h3 class="font-medium text-on-surface">Urgent</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">3-1 hari sebelum</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Critical Rule Card -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl flex items-center gap-4 group transition-all duration-200">
+<div class="cursor-grab active:cursor-grabbing text-outline-variant group-hover:text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<div class="w-3 h-3 rounded-full bg-[#EF4444] shadow-[0_0_8px_rgba(239,68,68,0.4)]"></div>
+<div class="flex-1">
+<h3 class="font-medium text-on-surface">Critical</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">Hari H (H-0)</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Decorative Spacer for FAB -->
+<div class="h-16"></div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-10 right-6 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-white rounded-2xl shadow-xl hover:shadow-primary/20 flex items-center justify-center transition-all duration-200 active:scale-90 z-50">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar (Suppressed for focused task-based screen) -->
+<!-- Removed based on "The Destination Rule" - this is a sub-settings page -->
+<!-- Ambient Shadow for a Modal/Floating Effect if needed -->
+<div class="pointer-events-none fixed bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background to-transparent z-40"></div>
+</body></html>

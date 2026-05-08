@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JNOTLY - Catatan Baru</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#b6ccff",
+                    "tertiary-container": "#b75b00",
+                    "background": "#f8f9ff",
+                    "surface-tint": "#005ac2",
+                    "outline-variant": "#c2c6d6",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-container": "#405682",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "tertiary": "#924700",
+                    "on-background": "#0b1c30",
+                    "secondary": "#495e8a",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-surface-variant": "#424754",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#213145",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#001a42",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "on-error": "#ffffff",
+                    "primary": "#0058be",
+                    "inverse-primary": "#adc6ff",
+                    "surface": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-fixed": "#001a42",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2170e4",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcc6",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary-fixed": "#311400",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#727785",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "surface-container": "#e5eeff",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fefcff",
+                    "on-secondary-fixed-variant": "#304671",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#004395",
+                    "secondary-fixed-dim": "#b1c6f9",
+                    "surface-dim": "#cbdbf5",
+                    "surface-bright": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar Section - Shared Component Translation -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md tonal-shift bg-slate-50 dark:bg-slate-950">
+<nav class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 text-blue-700 dark:text-blue-400 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors rounded-full active:scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Inter'] font-semibold text-lg tracking-tight text-on-background">Catatan Baru</h1>
+</div>
+<button class="text-blue-700 dark:text-blue-400 font-bold hover:bg-blue-50/50 dark:hover:bg-blue-900/20 px-4 py-2 rounded-full transition-colors active:scale-95 duration-150 ease-out">
+                Simpan
+            </button>
+</nav>
+</header>
+<main class="pt-24 pb-12 px-6 max-w-2xl mx-auto">
+<!-- Editorial Header Section -->
+<div class="mb-10">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">Planner Editor</span>
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface leading-tight">Detail Perencanaan</h2>
+<div class="w-12 h-1 bg-primary mt-4 rounded-full"></div>
+</div>
+<form class="space-y-8">
+<!-- Judul Field -->
+<section class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant flex items-center justify-between" for="judul">
+<span>Judul <span class="text-error">*</span></span>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full">Wajib diisi</span>
+</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-4 text-on-surface placeholder:text-outline-variant focus:ring-1 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-200" id="judul" placeholder="e.g. Rapat Vendor Katering" type="text"/>
+</div>
+</section>
+<!-- Tanggal Field & Status Preview (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+<section class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant" for="tanggal">Tanggal Acara</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary" data-icon="calendar_month">calendar_month</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl pl-12 pr-4 py-4 text-on-surface placeholder:text-outline-variant focus:ring-1 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-200" id="tanggal" placeholder="Pilih Tanggal" type="text"/>
+</div>
+</section>
+<!-- Status Preview Section (Architectural Box) -->
+<section class="bg-emerald-50 dark:bg-emerald-900/10 p-5 rounded-2xl flex items-center gap-4 border border-emerald-100/50">
+<div class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-800/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400" data-icon="insights">insights</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-emerald-800/60 dark:text-emerald-400/60 uppercase tracking-widest">Prediksi Status</p>
+<p class="text-emerald-700 dark:text-emerald-300 font-bold text-lg">On Track</p>
+</div>
+</section>
+</div>
+<!-- Deskripsi Field -->
+<section class="space-y-2">
+<label class="text-sm font-medium text-on-surface-variant" for="deskripsi">Deskripsi <span class="text-outline-variant font-normal">(Opsional)</span></label>
+<textarea class="w-full bg-surface-container-low border-none rounded-2xl px-4 py-4 text-on-surface placeholder:text-outline-variant focus:ring-1 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-200 resize-none" id="deskripsi" placeholder="Tuliskan detail agenda atau catatan tambahan di sini..." rows="5"></textarea>
+</section>
+<!-- Reminder Toggle Card (Surface Tiers Level 2) -->
+<section class="bg-surface-container-low p-6 rounded-3xl space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+</div>
+<span class="font-semibold text-on-surface">Aktifkan Pengingat</span>
+</div>
+<!-- Custom Toggle Style -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="pt-4 border-t border-white/40 flex items-center gap-4">
+<div class="flex-1 bg-surface-container-lowest rounded-xl p-3 flex items-center justify-between">
+<span class="text-sm text-on-surface-variant ml-2">Waktu Pengingat</span>
+<div class="flex items-center gap-2 bg-primary/5 px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="schedule">schedule</span>
+<span class="font-bold text-primary">10:00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Pulse Decoration -->
+<div class="py-8 flex items-center gap-4 opacity-50">
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(0,88,190,0.4)]"></div>
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+</div>
+<!-- Footer Action (Mobile Only logic would apply if shared, but here for context) -->
+<div class="flex flex-col gap-4">
+<button class="w-full py-4 rounded-2xl bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold text-lg shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform" type="submit">
+                    Simpan Catatan
+                </button>
+<button class="w-full py-3 text-on-surface-variant font-medium hover:text-primary transition-colors" type="button">
+                    Batalkan Perubahan
+                </button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar Section - Suppressed per Destination Rule (Transactional Page) -->
+<!-- Navigation hidden for focused task entry -->
+</body></html>
