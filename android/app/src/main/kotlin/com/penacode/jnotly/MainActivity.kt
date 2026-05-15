@@ -1,4 +1,4 @@
-package com.jnotly.jnotly
+package com.penacode.jnotly
 
 import io.flutter.embedding.android.FlutterActivity
 

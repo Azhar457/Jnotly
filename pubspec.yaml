@@ -1,6 +1,6 @@
 name: jnotly
 description: "JNOTLY - Just Note Daily. Aplikasi pencatatan Event Organizer dengan auto-status system."
-publish_to: 'none'
+publish_to: "com.penacode.jnotly"
 version: 1.0.0+1
 
 environment:

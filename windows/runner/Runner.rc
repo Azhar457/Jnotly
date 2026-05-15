@@ -89,11 +89,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.jnotly" "\0"
+            VALUE "CompanyName", "com.penacode.jnotly" "\0"
             VALUE "FileDescription", "jnotly" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "jnotly" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.jnotly. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.penacode.jnotly. All rights reserved." "\0"
             VALUE "OriginalFilename", "jnotly.exe" "\0"
             VALUE "ProductName", "jnotly" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
