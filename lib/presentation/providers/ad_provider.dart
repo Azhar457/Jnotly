@@ -24,9 +24,9 @@ class AdProvider extends ChangeNotifier {
   Future<void> initialize() async {
     _isAdFree = await VoucherService.instance.isAdFree();
     _redeemedCode = await VoucherService.instance.getRedeemedCode();
-    if (!kIsWeb) {
-      AdService.instance.preloadInterstitial();
-    }
+    // if (!kIsWeb) {
+    //   AdService.instance.preloadInterstitial();
+    // }
     notifyListeners();
   }
 
@@ -36,7 +36,7 @@ class AdProvider extends ChangeNotifier {
     if (_isAdFree) return;
     _eventCreateCount++;
     if (_eventCreateCount % 3 == 0) {
-      AdService.instance.showInterstitial();
+      // AdService.instance.showInterstitial();
     }
     notifyListeners();
   }
@@ -47,7 +47,7 @@ class AdProvider extends ChangeNotifier {
     if (_isAdFree) return;
     _catatanSaveCount++;
     if (_catatanSaveCount % 3 == 0) {
-      AdService.instance.showInterstitial();
+      // AdService.instance.showInterstitial();
     }
     notifyListeners();
   }

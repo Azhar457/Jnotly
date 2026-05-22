@@ -27,9 +27,11 @@ class AdService {
   InterstitialAd? _interstitialAd;
   bool _isInterstitialReady = false;
 
+  bool get _isSupportedPlatform => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
   /// Initialize Mobile Ads SDK.
   Future<void> initialize() async {
-    if (kIsWeb) return; // Ads not supported on web
+    if (!_isSupportedPlatform) return; // Ads only supported on Android/iOS
     await MobileAds.instance.initialize();
     debugPrint('[AdService] MobileAds initialized');
   }
@@ -61,7 +63,7 @@ class AdService {
 
   /// Preload an interstitial ad so it's ready when needed.
   void preloadInterstitial() {
-    if (kIsWeb) return;
+    if (!_isSupportedPlatform) return;
     InterstitialAd.load(
       adUnitId: interstitialAdUnitId,
       request: const AdRequest(),
@@ -82,6 +84,11 @@ class AdService {
   /// Show the preloaded interstitial ad.
   /// Returns true if the ad was shown, false if not ready.
   bool showInterstitial({VoidCallback? onAdDismissed}) {
+    if (!_isSupportedPlatform) {
+      onAdDismissed?.call();
+      return false;
+    }
+    
     if (!_isInterstitialReady || _interstitialAd == null) {
       debugPrint('[AdService] Interstitial not ready');
       preloadInterstitial(); // Try to load for next time

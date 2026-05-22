@@ -19,7 +19,7 @@ void main() async {
   await DatabaseService.initialize();
 
   // Initialize AdMob
-  await AdService.instance.initialize();
+  // await AdService.instance.initialize();
 
   // Initialize Notifications
   await NotificationService.instance.initialize();

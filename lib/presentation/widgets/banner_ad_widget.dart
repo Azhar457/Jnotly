@@ -26,20 +26,20 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   }
 
   void _loadAd() {
-    if (kIsWeb) return;
+    // if (kIsWeb) return;
 
-    final adProvider = context.read<AdProvider>();
-    if (adProvider.isAdFree) return;
+    // final adProvider = context.read<AdProvider>();
+    // if (adProvider.isAdFree) return;
 
-    _bannerAd = AdService.instance.createBannerAd(
-      onAdLoaded: (ad) {
-        if (mounted) setState(() => _isAdLoaded = true);
-      },
-      onAdFailedToLoad: (ad, error) {
-        ad.dispose();
-        debugPrint('[BannerAdWidget] Failed to load: $error');
-      },
-    )..load();
+    // _bannerAd = AdService.instance.createBannerAd(
+    //   onAdLoaded: (ad) {
+    //     if (mounted) setState(() => _isAdLoaded = true);
+    //   },
+    //   onAdFailedToLoad: (ad, error) {
+    //     ad.dispose();
+    //     debugPrint('[BannerAdWidget] Failed to load: $error');
+    //   },
+    // )..load();
   }
 
   @override
@@ -50,18 +50,20 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final adProvider = context.watch<AdProvider>();
+    // final adProvider = context.watch<AdProvider>();
 
     // Don't show if ad-free or on web
-    if (adProvider.isAdFree || kIsWeb || !_isAdLoaded || _bannerAd == null) {
-      return const SizedBox.shrink();
-    }
+    // if (adProvider.isAdFree || kIsWeb || !_isAdLoaded || _bannerAd == null) {
+    //   return const SizedBox.shrink();
+    // }
 
-    return Container(
-      width: double.infinity,
-      height: _bannerAd!.size.height.toDouble(),
-      alignment: Alignment.center,
-      child: AdWidget(ad: _bannerAd!),
-    );
+    // return Container(
+    //   width: double.infinity,
+    //   height: _bannerAd!.size.height.toDouble(),
+    //   alignment: Alignment.center,
+    //   child: AdWidget(ad: _bannerAd!),
+    // );
+    
+    return const SizedBox.shrink();
   }
 }
