@@ -3,6 +3,7 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:flutter/material.dart';
+import 'dart:typed_data';
 
 class NotificationService {
   static final NotificationService instance = NotificationService._internal();
@@ -73,7 +74,7 @@ class NotificationService {
       }
     }
 
-    const androidDetails = AndroidNotificationDetails(
+    final androidDetails = AndroidNotificationDetails(
       'alarm_channel',
       'Alarms',
       channelDescription: 'This channel is used for alarm notifications.',
@@ -82,6 +83,8 @@ class NotificationService {
       playSound: true,
       audioAttributesUsage: AudioAttributesUsage.alarm,
       fullScreenIntent: true,
+      additionalFlags: Int32List.fromList(<int>[4]), // FLAG_INSISTENT
+      category: AndroidNotificationCategory.alarm,
     );
 
     final notificationDetails = NotificationDetails(android: androidDetails);

@@ -1,9 +1,9 @@
-import 'package:flutter/foundation.dart';
+// import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:provider/provider.dart';
-import '../providers/ad_provider.dart';
-import '../../core/services/ad_service.dart';
+// import 'package:provider/provider.dart';
+// import '../providers/ad_provider.dart';
+// import '../../core/services/ad_service.dart';
 
 /// A banner ad widget that only renders when ads should be shown.
 ///
@@ -17,7 +17,7 @@ class BannerAdWidget extends StatefulWidget {
 
 class _BannerAdWidgetState extends State<BannerAdWidget> {
   BannerAd? _bannerAd;
-  bool _isAdLoaded = false;
+  // bool _isAdLoaded = false;
 
   @override
   void initState() {

@@ -5,7 +5,6 @@ import '../providers/note_provider.dart';
 import '../widgets/summary_card_widget.dart';
 import '../widgets/note_card_widget.dart';
 import '../widgets/banner_ad_widget.dart';
-import '../widgets/live_clock_widget.dart';
 
 /// Dashboard screen matching the Stitch design (03_dashboard).
 class DashboardScreen extends StatelessWidget {
@@ -25,20 +24,14 @@ class DashboardScreen extends StatelessWidget {
                 snap: true,
                 backgroundColor: cs.surfaceContainerLowest,
                 elevation: 0,
-                title: Row(
-                  children: [
-                    Text(
-                      'JNOTLY',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 20,
-                        color: cs.primary,
-                        letterSpacing: -0.5,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    const LiveClockWidget(),
-                  ],
+                title: Text(
+                  'JNOTLY',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 20,
+                    color: cs.primary,
+                    letterSpacing: -0.5,
+                  ),
                 ),
                 actions: [
                   IconButton(

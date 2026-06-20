@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../core/services/ad_service.dart';
+// import '../../core/services/ad_service.dart';
 import '../../core/services/voucher_service.dart';
 
 /// Provider for managing ad state across the app.

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/services.dart';
-import 'core/services/ad_service.dart';
+// import 'core/services/ad_service.dart';
 import 'core/services/notification_service.dart';
 import 'data/database/database_service.dart';
 import 'app.dart';

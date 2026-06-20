@@ -24,6 +24,8 @@ import 'presentation/screens/backup_restore_screen.dart';
 import 'presentation/screens/event_summary_screen.dart';
 import 'presentation/screens/remove_ads_screen.dart';
 import 'presentation/widgets/bottom_nav_bar.dart';
+import 'core/services/notification_service.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 /// Root application widget with routing and state providers.
 class JnotlyApp extends StatelessWidget {
@@ -114,6 +116,11 @@ class _MainShellState extends State<_MainShell> {
       // Request fundamental permissions at startup
       await Permission.notification.request();
       if (await Permission.scheduleExactAlarm.isDenied) {
+        // Fallback or secondary request using flutter_local_notifications for exact alarms
+        await NotificationService.instance.flutterLocalNotificationsPlugin
+            .resolvePlatformSpecificImplementation<
+                AndroidFlutterLocalNotificationsPlugin>()
+            ?.requestExactAlarmsPermission();
         await Permission.scheduleExactAlarm.request();
       }
     });

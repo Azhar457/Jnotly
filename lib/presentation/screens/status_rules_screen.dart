@@ -30,7 +30,7 @@ class StatusRulesScreen extends StatelessWidget {
               : ReorderableListView.builder(
                   padding: const EdgeInsets.all(16),
                   itemCount: statuses.length,
-                  onReorder: statusProvider.reorderStatuses,
+                  // onReorder: statusProvider.reorderStatuses,
                   itemBuilder: (ctx, i) {
                     final status = statuses[i];
                     return Container(
