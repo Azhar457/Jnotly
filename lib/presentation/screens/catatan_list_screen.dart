@@ -96,36 +96,48 @@ class _CatatanListScreenState extends State<CatatanListScreen> {
                     const SizedBox(height: 8),
                     Text('Tap + untuk membuat catatan baru', style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
                   ]))
-                : ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
-                    children: [
-                      if (pinned.isNotEmpty) ...[
-                        _sectionLabel(cs, 'Dipin'),
-                        if (provider.sort == CatatanSort.manual)
+                : provider.sort == CatatanSort.manual
+                    // Manual reorder needs shrink-wrapped reorderables; kept only for explicit manual mode.
+                    ? ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+                        children: [
+                          if (pinned.isNotEmpty) ...[
+                            _sectionLabel(cs, 'Dipin'),
+                            ReorderableListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: pinned.length,
+                              onReorder: (o, n) => context.read<CatatanProvider>().reorderPinned(o, n),
+                              itemBuilder: (ctx, i) => _noteCard(ctx, pinned[i], noteProvider, key: ValueKey(pinned[i].id)),
+                            ),
+                            const SizedBox(height: 8),
+                            _sectionLabel(cs, 'Lainnya'),
+                          ],
                           ReorderableListView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
-                            itemCount: pinned.length,
-                            onReorder: (o, n) => context.read<CatatanProvider>().reorderPinned(o, n),
-                            itemBuilder: (ctx, i) => _noteCard(ctx, pinned[i], noteProvider, key: ValueKey(pinned[i].id)),
-                          )
-                        else
-                          ...pinned.map((c) => _noteCard(context, c, noteProvider, key: ValueKey(c.id))),
-                        const SizedBox(height: 8),
-                        _sectionLabel(cs, 'Lainnya'),
-                      ],
-                      if (provider.sort == CatatanSort.manual)
-                        ReorderableListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: others.length,
-                          onReorder: (o, n) => context.read<CatatanProvider>().reorderUnpinned(o, n),
-                          itemBuilder: (ctx, i) => _noteCard(ctx, others[i], noteProvider, key: ValueKey(others[i].id)),
-                        )
-                      else
-                        ...others.map((c) => _noteCard(context, c, noteProvider, key: ValueKey(c.id))),
-                    ],
-                  ),
+                            itemCount: others.length,
+                            onReorder: (o, n) => context.read<CatatanProvider>().reorderUnpinned(o, n),
+                            itemBuilder: (ctx, i) => _noteCard(ctx, others[i], noteProvider, key: ValueKey(others[i].id)),
+                          ),
+                        ],
+                      )
+                    // Default: lazy-build only visible cards.
+                    : ListView.builder(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+                        itemCount: (pinned.isNotEmpty ? pinned.length + 2 : 0) + others.length,
+                        itemBuilder: (ctx, i) {
+                          if (pinned.isNotEmpty) {
+                            if (i == 0) return _sectionLabel(cs, 'Dipin');
+                            final pEnd = 1 + pinned.length;
+                            if (i < pEnd) return _noteCard(ctx, pinned[i - 1], noteProvider, key: ValueKey(pinned[i - 1].id));
+                            if (i == pEnd) return Padding(padding: const EdgeInsets.only(top: 8), child: _sectionLabel(cs, 'Lainnya'));
+                            final oi = i - pEnd - 1;
+                            return _noteCard(ctx, others[oi], noteProvider, key: ValueKey(others[oi].id));
+                          }
+                          return _noteCard(ctx, others[i], noteProvider, key: ValueKey(others[i].id));
+                        },
+                      ),
           ),
         ],
       ),

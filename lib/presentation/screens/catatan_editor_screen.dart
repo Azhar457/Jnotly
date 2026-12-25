@@ -740,10 +740,14 @@ class _CatatanEditorScreenState extends State<CatatanEditorScreen> {
     _stateSub?.cancel();
     _titleCtrl.removeListener(_onChanged);
     for (final b in _blocks) { _disposeBlock(b); }
+    _blocks.clear();
     _recorder.dispose();
     _player.dispose();
     _titleCtrl.dispose();
     _titleFocus.dispose();
+    // Drop decoded image cache pressure from heavy note media after editor closes.
+    PaintingBinding.instance.imageCache.clear();
+    PaintingBinding.instance.imageCache.clearLiveImages();
     super.dispose();
   }
 
@@ -1360,48 +1364,61 @@ class _CatatanEditorScreenState extends State<CatatanEditorScreen> {
         body: Column(
           children: [
             Expanded(
-              child: ListView(
+              child: ListView.builder(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-                children: [
-                  TextField(
-                    controller: _titleCtrl,
-                    focusNode: _titleFocus,
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: cs.onSurface, height: 1.2),
-                    decoration: InputDecoration(
-                      hintText: 'Judul',
-                      hintStyle: TextStyle(color: cs.onSurfaceVariant.withAlpha(120)),
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      filled: false,
-                      fillColor: Colors.transparent,
-                      contentPadding: EdgeInsets.zero,
-                    ),
-                    maxLines: null,
-                    textCapitalization: TextCapitalization.sentences,
-                  ),
-                  Row(children: [
-                    Text('Diedit ${fmt.format(note.updatedAt)}', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
-                    if (linked != null) ...[
-                      const SizedBox(width: 8),
-                      InkWell(onTap: _linkEvent, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3), decoration: BoxDecoration(color: cs.tertiary.withAlpha(20), borderRadius: BorderRadius.circular(999)), child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.link, size: 12, color: cs.tertiary), const SizedBox(width: 4), Text(linked.title, style: TextStyle(fontSize: 11, color: cs.tertiary, fontWeight: FontWeight.w600))]))),
-                    ],
-                  ]),
-                  const SizedBox(height: 8),
-                  Divider(color: cs.outlineVariant.withAlpha(120)),
-                  const SizedBox(height: 8),
-                  if (note.tags.isNotEmpty) ...[
-                    Wrap(spacing: 8, runSpacing: 8, children: note.tags.map((t) => Chip(label: Text(t), onDeleted: () async { final tags = List<String>.from(note.tags)..remove(t); await context.read<CatatanProvider>().saveCatatan(note.copyWith(tags: tags, updatedAt: DateTime.now())); })).toList()),
-                    const SizedBox(height: 8),
-                  ],
-                  if (note.reminderAt != null) ...[
-                    Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8), decoration: BoxDecoration(color: cs.primary.withAlpha(14), borderRadius: BorderRadius.circular(10)),
-                      child: Row(children: [Icon(Icons.alarm, size: 16, color: cs.primary), const SizedBox(width: 8), Expanded(child: Text('Pengingat: ${DateFormat('dd MMM yyyy, HH:mm').format(note.reminderAt!)}${note.reminderRepeat != 'none' ? ' • ${_repeatLabel(note.reminderRepeat, note.reminderIntervalDays)}' : ''}', style: TextStyle(fontSize: 12, color: cs.onSurface))), IconButton(icon: const Icon(Icons.close, size: 16), onPressed: () => context.read<CatatanProvider>().setReminder(note.id, null))])),
-                    const SizedBox(height: 8),
-                  ],
-                  ..._buildBlocks(cs, note),
-                  const SizedBox(height: 40),
-                ],
+                // Header (title/meta/tags/reminder) + content blocks + bottom spacer.
+                itemCount: 1 + _blocks.length + 1,
+                itemBuilder: (ctx, i) {
+                  if (i == 0) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextField(
+                          controller: _titleCtrl,
+                          focusNode: _titleFocus,
+                          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: cs.onSurface, height: 1.2),
+                          decoration: InputDecoration(
+                            hintText: 'Judul',
+                            hintStyle: TextStyle(color: cs.onSurfaceVariant.withAlpha(120)),
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            filled: false,
+                            fillColor: Colors.transparent,
+                            contentPadding: EdgeInsets.zero,
+                          ),
+                          maxLines: null,
+                          textCapitalization: TextCapitalization.sentences,
+                        ),
+                        Row(children: [
+                          Text('Diedit ${fmt.format(note.updatedAt)}', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+                          if (linked != null) ...[
+                            const SizedBox(width: 8),
+                            InkWell(onTap: _linkEvent, child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3), decoration: BoxDecoration(color: cs.tertiary.withAlpha(20), borderRadius: BorderRadius.circular(999)), child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.link, size: 12, color: cs.tertiary), const SizedBox(width: 4), Text(linked.title, style: TextStyle(fontSize: 11, color: cs.tertiary, fontWeight: FontWeight.w600))]))),
+                          ],
+                        ]),
+                        const SizedBox(height: 8),
+                        Divider(color: cs.outlineVariant.withAlpha(120)),
+                        const SizedBox(height: 8),
+                        if (note.tags.isNotEmpty) ...[
+                          Wrap(spacing: 8, runSpacing: 8, children: note.tags.map((t) => Chip(label: Text(t), onDeleted: () async { final tags = List<String>.from(note.tags)..remove(t); await context.read<CatatanProvider>().saveCatatan(note.copyWith(tags: tags, updatedAt: DateTime.now())); })).toList()),
+                          const SizedBox(height: 8),
+                        ],
+                        if (note.reminderAt != null) ...[
+                          Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8), decoration: BoxDecoration(color: cs.primary.withAlpha(14), borderRadius: BorderRadius.circular(10)),
+                            child: Row(children: [Icon(Icons.alarm, size: 16, color: cs.primary), const SizedBox(width: 8), Expanded(child: Text('Pengingat: ${DateFormat('dd MMM yyyy, HH:mm').format(note.reminderAt!)}${note.reminderRepeat != 'none' ? ' • ${_repeatLabel(note.reminderRepeat, note.reminderIntervalDays)}' : ''}', style: TextStyle(fontSize: 12, color: cs.onSurface))), IconButton(icon: const Icon(Icons.close, size: 16), onPressed: () => context.read<CatatanProvider>().setReminder(note.id, null))])),
+                          const SizedBox(height: 8),
+                        ],
+                      ],
+                    );
+                  }
+                  final blockIndex = i - 1;
+                  if (blockIndex >= _blocks.length) return const SizedBox(height: 40);
+                  final b = _blocks[blockIndex];
+                  if (b.kind == _BlockKind.text) return _textBlockField(cs, b, blockIndex);
+                  if (b.kind == _BlockKind.image) return _imageBlock(cs, b, blockIndex, note);
+                  return _audioBlock(cs, b, blockIndex);
+                },
               ),
             ),
             _formatBar(cs),
@@ -1416,21 +1433,6 @@ class _CatatanEditorScreenState extends State<CatatanEditorScreen> {
   }
 
   Widget _menuRow(IconData icon, String label, {Color? color}) => Row(children: [Icon(icon, size: 20, color: color), const SizedBox(width: 10), Text(label, style: TextStyle(color: color))]);
-
-  List<Widget> _buildBlocks(ColorScheme cs, CatatanModel note) {
-    final widgets = <Widget>[];
-    for (var i = 0; i < _blocks.length; i++) {
-      final b = _blocks[i];
-      if (b.kind == _BlockKind.text) {
-        widgets.add(_textBlockField(cs, b, i));
-      } else if (b.kind == _BlockKind.image) {
-        widgets.add(_imageBlock(cs, b, i, note));
-      } else if (b.kind == _BlockKind.audio) {
-        widgets.add(_audioBlock(cs, b, i));
-      }
-    }
-    return widgets;
-  }
 
   Widget _textBlockField(ColorScheme cs, _NoteBlock b, int index) {
     final isFirst = index == _blocks.indexWhere((x) => x.kind == _BlockKind.text);
@@ -1682,8 +1684,14 @@ class _ImageViewerPageState extends State<_ImageViewerPage> {
               maxScale: 5.0,
               child: kIsWeb
                   ? Image.network(p, fit: BoxFit.contain)
-                  : Image.file(io.File(p), fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => Center(child: Icon(Icons.broken_image_outlined, color: Colors.white70, size: 48))),
+                  : Image.file(
+                      io.File(p),
+                      fit: BoxFit.contain,
+                      // Cap decode size to avoid OOM on very large photos while keeping zoom usable.
+                      cacheWidth: 2048,
+                      filterQuality: FilterQuality.medium,
+                      errorBuilder: (_, __, ___) => Center(child: Icon(Icons.broken_image_outlined, color: Colors.white70, size: 48)),
+                    ),
             ),
           );
         },
