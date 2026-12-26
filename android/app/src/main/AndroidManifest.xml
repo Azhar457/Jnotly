@@ -25,7 +25,7 @@
             </intent-filter>
         </receiver>
 
-        <receiver android:name=".JnotlyWidgetProvider" android:exported="true" android:label="@string/widget_description">
+        <receiver android:name=".JnotlyWidgetProvider" android:exported="true" android:label="@string/widget_agenda_label" android:icon="@drawable/ic_widget_agenda">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -33,7 +33,7 @@
                 android:resource="@xml/jnotly_widget_info" />
         </receiver>
 
-        <receiver android:name=".JnotlyCatatanWidgetProvider" android:exported="true" android:label="@string/widget_catatan_description">
+        <receiver android:name=".JnotlyCatatanWidgetProvider" android:exported="true" android:label="@string/widget_catatan_label" android:icon="@drawable/ic_widget_catatan">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

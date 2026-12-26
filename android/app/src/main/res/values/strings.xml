@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">jnotly</string>
+    <string name="widget_agenda_label">Agenda JNOTLY</string>
+    <string name="widget_catatan_label">Catatan JNOTLY</string>
     <string name="widget_description">Agenda &amp; acara JNOTLY</string>
     <string name="widget_catatan_description">Daftar catatan JNOTLY (tap headline untuk buka catatan)</string>
 </resources>
