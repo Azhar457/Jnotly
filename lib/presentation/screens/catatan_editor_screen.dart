@@ -67,6 +67,9 @@ class _RichNoteController extends TextEditingController {
   _S active = const _S();
   String _last = '';
   bool _syncing = false;
+  int _explicitCaret = -1;
+  bool _explicitActive = false;
+  TextSelection _lastSel = const TextSelection.collapsed(offset: 0);
 
   static const _allowed = <_Mark>{_Mark.bold, _Mark.italic, _Mark.underline, _Mark.strike};
 
@@ -81,38 +84,70 @@ class _RichNoteController extends TextEditingController {
 
   void _syncStyles() {
     if (_syncing) return;
+    final sel = selection;
     final newText = text;
     final oldText = _last;
-    if (newText == oldText) return;
+    if (newText == oldText) {
+      if (sel.isValid) _lastSel = sel;
+      if (_explicitActive && sel.isValid && sel.baseOffset != _explicitCaret) {
+        _explicitActive = false;
+        active = styleAtCaret();
+      }
+      return;
+    }
     if (_styles.length != oldText.length) {
       // resync defensively
       _styles = List<_S>.filled(oldText.length, const _S(), growable: true);
     }
-    if (newText.length > oldText.length) {
-      final insertLen = newText.length - oldText.length;
-      var pos = selection.baseOffset - insertLen;
-      if (pos < 0 || pos > oldText.length) {
-        // fallback: find common prefix/suffix
-        pos = _diffPos(oldText, newText);
-      }
-      final fill = List<_S>.filled(insertLen, active, growable: true);
-      _styles.insertAll(pos.clamp(0, _styles.length), fill);
-    } else if (newText.length < oldText.length) {
-      final deleteLen = oldText.length - newText.length;
-      var pos = selection.baseOffset;
-      if (pos < 0 || pos + deleteLen > oldText.length) {
-        pos = _diffPos(newText, oldText);
-      }
-      final start = pos.clamp(0, _styles.length);
-      final end = (start + deleteLen).clamp(0, _styles.length);
-      if (end > start) _styles.removeRange(start, end);
+
+    // common prefix/suffix diff handles insert, delete, and selection-replacement
+    var prefix = 0;
+    final maxPrefix = oldText.length < newText.length ? oldText.length : newText.length;
+    while (prefix < maxPrefix && oldText.codeUnitAt(prefix) == newText.codeUnitAt(prefix)) {
+      prefix++;
     }
+    var suffix = 0;
+    final maxSuffixOld = oldText.length - prefix;
+    final maxSuffixNew = newText.length - prefix;
+    final maxSuffix = maxSuffixOld < maxSuffixNew ? maxSuffixOld : maxSuffixNew;
+    while (suffix < maxSuffix &&
+        oldText.codeUnitAt(oldText.length - 1 - suffix) == newText.codeUnitAt(newText.length - 1 - suffix)) {
+      suffix++;
+    }
+    final delStart = prefix;
+    final delEnd = oldText.length - suffix;
+    final insEnd = newText.length - suffix;
+    final insertLen = insEnd - prefix;
+
+    if (delEnd > delStart) {
+      final s0 = delStart.clamp(0, _styles.length);
+      final e0 = delEnd.clamp(s0, _styles.length);
+      if (e0 > s0) _styles.removeRange(s0, e0);
+    }
+    if (insertLen > 0) {
+      final useExplicit = _explicitActive && sel.isValid && prefix == _explicitCaret;
+      final typingStyle = useExplicit ? active : const _S();
+      _styles.insertAll(prefix.clamp(0, _styles.length), List<_S>.filled(insertLen, typingStyle, growable: true));
+      // keep explicit style for continuous typing at the new caret
+      if (useExplicit) {
+        _explicitCaret = prefix + insertLen;
+      } else {
+        _explicitActive = false;
+      }
+    } else {
+      // pure deletion/cursor move clears pending explicit style
+      if (_explicitActive && sel.isValid && sel.baseOffset != _explicitCaret) {
+        _explicitActive = false;
+      }
+    }
+
     // length safety
     if (_styles.length > newText.length) _styles = _styles.sublist(0, newText.length);
     while (_styles.length < newText.length) {
-      _styles.add(active);
+      _styles.add(const _S());
     }
     _last = newText;
+    if (sel.isValid) _lastSel = sel;
   }
 
   static int _diffPos(String a, String b) {
@@ -161,12 +196,13 @@ class _RichNoteController extends TextEditingController {
       }
       return saw ? true : active.has(m);
     }
+    if (_explicitActive) return active.has(m);
     return styleAtCaret().has(m);
   }
 
   void toggleMark(_Mark m) {
     if (!_allowed.contains(m)) return; // allowlist
-    final sel = selection;
+    final sel = selection.isValid ? selection : (_lastSel.isValid ? _lastSel : selection);
     if (!sel.isValid) return;
     final start = sel.start < sel.end ? sel.start : sel.end;
     final end = sel.start < sel.end ? sel.end : sel.start;
@@ -185,6 +221,8 @@ class _RichNoteController extends TextEditingController {
         _styles[i] = _withMark(_styles[i], m, shouldOn);
       }
       active = _withMark(active, m, shouldOn);
+      _explicitActive = true;
+      _explicitCaret = end;
       // repaint without changing text
       _syncing = true;
       final t = text;
@@ -195,6 +233,8 @@ class _RichNoteController extends TextEditingController {
     } else {
       final base = styleAtCaret();
       active = _withMark(base, m, !base.has(m));
+      _explicitActive = true;
+      _explicitCaret = start;
       notifyListeners();
     }
   }
@@ -530,7 +570,7 @@ class _CatatanEditorScreenState extends State<CatatanEditorScreen> {
 
   final List<_NoteBlock> _blocks = [];
   int _activeBlock = 0;
-  bool _blocksReady = false;
+
 
   @override
   void initState() {
@@ -642,8 +682,14 @@ class _CatatanEditorScreenState extends State<CatatanEditorScreen> {
     if (!mounted || _blocks.isEmpty) return;
     final b = _blocks[_activeBlock.clamp(0, _blocks.length - 1)];
     if (b.kind != _BlockKind.text || b.ctrl == null) return;
-    final a = b.ctrl!.styleAtCaret();
-    final ls = _lineStateFor(b.ctrl!);
+    final ctrl = b.ctrl!;
+    final a = ctrl.styleAtCaret();
+    final sel = ctrl.selection;
+    // keep active in sync for toolbar when not in explicit pending-style mode
+    if (!ctrl._explicitActive && sel.isValid && sel.start == sel.end) {
+      ctrl.active = a;
+    }
+    final ls = _lineStateFor(ctrl);
     if (a == _lastActive && ls.bullet == _lastBullet && ls.numbered == _lastNumbered && ls.checkbox == _lastCheckbox && ls.checked == _lastChecked) return;
     _lastActive = a;
     _lastBullet = ls.bullet;
@@ -718,7 +764,7 @@ class _CatatanEditorScreenState extends State<CatatanEditorScreen> {
     _blocks.addAll(_parseBlocks(n.content));
     _activeBlock = _blocks.indexWhere((b) => b.kind == _BlockKind.text);
     if (_activeBlock < 0) _activeBlock = 0;
-    _blocksReady = true;
+
   }
 
   void _rebuildBlocksFromSerialized() {
@@ -842,8 +888,9 @@ class _CatatanEditorScreenState extends State<CatatanEditorScreen> {
   void _toggleMark(_Mark m) {
     _ensureActiveTextBlock();
     final b = _blocks[_activeBlock];
-    b.ctrl!.toggleMark(m);
     b.focus!.requestFocus();
+    b.ctrl!.toggleMark(m);
+    setState(() {}); // refresh toolbar active state
   }
 
   ({int start, int end}) _lineRangeAt(String text, int pos) {
@@ -1554,14 +1601,20 @@ class _CatatanEditorScreenState extends State<CatatanEditorScreen> {
   }
 
   Widget _fmtBtn(ColorScheme cs, IconData icon, String tip, VoidCallback onTap, {bool active = false}) {
-    return IconButton(
-      icon: Icon(icon, size: 20, color: active ? cs.primary : cs.onSurfaceVariant),
-      tooltip: tip,
-      onPressed: onTap,
-      visualDensity: VisualDensity.compact,
-      style: IconButton.styleFrom(
-        backgroundColor: active ? cs.primary.withAlpha(24) : Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    return Tooltip(
+      message: tip,
+      child: InkWell(
+        onTap: onTap,
+        canRequestFocus: false,
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: active ? cs.primary.withAlpha(24) : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(icon, size: 20, color: active ? cs.primary : cs.onSurfaceVariant),
+        ),
       ),
     );
   }

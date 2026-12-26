@@ -23,6 +23,7 @@ import 'presentation/screens/privacy_policy_screen.dart';
 import 'presentation/screens/backup_restore_screen.dart';
 import 'presentation/screens/event_summary_screen.dart';
 import 'presentation/widgets/bottom_nav_bar.dart';
+import 'core/services/widget_click_service.dart';
 
 /// Root application widget with routing and state providers.
 class JnotlyApp extends StatelessWidget {
@@ -94,6 +95,7 @@ class _MainShell extends StatefulWidget {
 
 class _MainShellState extends State<_MainShell> {
   int _currentIndex = 0;
+  int _lastWidgetNavVersion = 0;
 
   final _pages = const [
     DashboardScreen(),
@@ -101,6 +103,40 @@ class _MainShellState extends State<_MainShell> {
     CalendarViewScreen(),
     SettingsScreen(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetClickService.init();
+    WidgetNavIntent.version.addListener(_handleWidgetNav);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _handleWidgetNav());
+  }
+
+  @override
+  void dispose() {
+    WidgetNavIntent.version.removeListener(_handleWidgetNav);
+    super.dispose();
+  }
+
+  void _handleWidgetNav() {
+    final v = WidgetNavIntent.version.value;
+    if (v == _lastWidgetNavVersion && v != 0) return;
+    _lastWidgetNavVersion = v;
+
+    final tab = WidgetNavIntent.tab.value;
+    final catatanId = WidgetNavIntent.catatanId.value;
+    if (tab != null && tab != _currentIndex) {
+      setState(() => _currentIndex = tab);
+    }
+    if (catatanId != null && mounted) {
+      final id = catatanId;
+      WidgetNavIntent.clearCatatanId();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        Navigator.pushNamed(context, '/catatan-editor', arguments: id);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
