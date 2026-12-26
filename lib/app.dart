@@ -5,6 +5,7 @@ import 'presentation/providers/note_provider.dart';
 import 'presentation/providers/status_provider.dart';
 import 'presentation/providers/settings_provider.dart';
 import 'presentation/providers/catatan_provider.dart';
+import 'presentation/providers/holiday_provider.dart';
 import 'presentation/screens/splash_screen.dart';
 import 'presentation/screens/onboarding_screen.dart';
 import 'presentation/screens/dashboard_screen.dart';
@@ -37,6 +38,7 @@ class JnotlyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => StatusProvider()..loadStatuses()),
         ChangeNotifierProvider(create: (_) => SettingsProvider()..loadSettings()),
         ChangeNotifierProvider(create: (_) => CatatanProvider()..loadCatatan()),
+        ChangeNotifierProvider(create: (_) => HolidayProvider()),
       ],
       child: Consumer<SettingsProvider>(
         builder: (context, settings, _) {
