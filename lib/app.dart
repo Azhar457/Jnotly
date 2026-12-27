@@ -25,6 +25,7 @@ import 'presentation/screens/backup_restore_screen.dart';
 import 'presentation/screens/event_summary_screen.dart';
 import 'presentation/widgets/bottom_nav_bar.dart';
 import 'core/services/widget_click_service.dart';
+import 'core/services/app_shortcut_service.dart';
 
 /// Root application widget with routing and state providers.
 class JnotlyApp extends StatelessWidget {
@@ -110,13 +111,19 @@ class _MainShellState extends State<_MainShell> {
   void initState() {
     super.initState();
     WidgetClickService.init();
+    AppShortcutService.init();
     WidgetNavIntent.version.addListener(_handleWidgetNav);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _handleWidgetNav());
+    AppShortcutService.pendingAction.addListener(_handleShortcutAction);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _handleWidgetNav();
+      _handleShortcutAction();
+    });
   }
 
   @override
   void dispose() {
     WidgetNavIntent.version.removeListener(_handleWidgetNav);
+    AppShortcutService.pendingAction.removeListener(_handleShortcutAction);
     super.dispose();
   }
 
@@ -138,6 +145,28 @@ class _MainShellState extends State<_MainShell> {
         Navigator.pushNamed(context, '/catatan-editor', arguments: id);
       });
     }
+  }
+
+  Future<void> _handleShortcutAction() async {
+    final action = AppShortcutService.pendingAction.value;
+    if (action == null || !mounted) return;
+    AppShortcutService.clear();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      switch (action) {
+        case AppShortcutService.typeNewCatatan:
+          final c = await context.read<CatatanProvider>().createEmpty();
+          if (!mounted) return;
+          Navigator.pushNamed(context, '/catatan-editor', arguments: c.id);
+          break;
+        case AppShortcutService.typeNewEvent:
+          Navigator.pushNamed(context, '/create-note');
+          break;
+        case AppShortcutService.typeCalendar:
+          setState(() => _currentIndex = 2);
+          break;
+      }
+    });
   }
 
   @override
